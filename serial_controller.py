@@ -1,7 +1,7 @@
 import serial
 import time
 
-arduino = serial.Serial("COM3", 9600, timeout=3)
+arduino = serial.Serial("COM5", 9600, timeout=3)
 
 time.sleep(2)
 
