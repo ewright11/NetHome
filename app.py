@@ -10,7 +10,7 @@ def home():
     return render_template("index.html")
 
 
-def control_led(command):
+def control_device(command):
     try:
         response = serial_controller.send_command(command)
 
@@ -40,12 +40,12 @@ def control_led(command):
 
 @app.route("/led/on", methods=["POST"])
 def led_on():
-    return control_led("ON")
+    return control_device("ON")
 
 
 @app.route("/led/off", methods=["POST"])
 def led_off():
-    return control_led("OFF")
+    return control_device("OFF")
 
 
 @app.route("/led/brightness", methods=["POST"])
@@ -66,9 +66,16 @@ def led_brightness():
             "error": "Brightness must be an integer from 0 to 100"
         }), 400
 
-    return control_led(f"BRIGHTNESS {brightness}")
+    return control_device(f"BRIGHTNESS {brightness}")
+
+@app.route("/buzzer/on", methods=["POST"])
+def buzzer_on():
+    return control_device("BUZZER ON")
 
 
+@app.route("/buzzer/off", methods=["POST"])
+def buzzer_off():
+    return control_device("BUZZER OFF")
 
 if __name__ == "__main__":
     serial_controller.connect()

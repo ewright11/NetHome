@@ -71,10 +71,30 @@
                 </button>
             </div>
 
+            
             <div class="device-card">
-                <h2>Buzzer</h2>
-                <p>Coming in Phase 5</p>
+                <h2>Security Alarm</h2>
+                <p>Arduino - Digital Pin 8</p>
+
+                <div id="buzzer-indicator" class="buzzer">
+                    <span id="buzzer-icon">&#128263;</span>
+                </div>
+
+                <p id="buzzer-status">Status: Unknown</p>
+
+                <div class="buzzer-button-group">
+                    <button class="alarm-button"
+                            onclick="controlBuzzer('on')">
+                        Activate Alarm
+                    </button>
+
+                    <button class="off-button"
+                            onclick="controlBuzzer('off')">
+                        Deactivate
+                    </button>
+                </div>
             </div>
+
 
             <div class="device-card">
                 <h2>LCD Display</h2>

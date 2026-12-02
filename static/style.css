@@ -154,3 +154,51 @@ footer {
     margin-top: 15px;
     background: #2563eb;
 }
+
+/* Security alarm */
+.buzzer {
+    width: 85px;
+    height: 85px;
+    margin: 35px auto;
+    border-radius: 50%;
+    background: #475569;
+    border: 3px solid rgba(255, 255, 255, 0.08);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 35px;
+    transition: 0.3s ease;
+}
+
+.buzzer.active {
+    background: #991b1b;
+    border-color: #ef4444;
+    animation: alarm-pulse 1.2s infinite;
+}
+
+@keyframes alarm-pulse {
+    0%, 100% {
+        box-shadow: 0 0 10px #ef4444;
+    }
+
+    50% {
+        box-shadow: 0 0 30px #ef4444;
+    }
+}
+
+#buzzer-status {
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.buzzer-button-group {
+    display: flex;
+    gap: 12px;
+}
+
+.alarm-button {
+    background: #dc2626;
+}
+

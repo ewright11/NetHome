@@ -1,8 +1,12 @@
 const int LED_PIN = 9;
+const int BUZZER_PIN = 8;
 
 void setup() {
     pinMode(LED_PIN, OUTPUT);
     digitalWrite(LED_PIN, LOW);
+
+    pinMode(BUZZER_PIN, OUTPUT);
+    digitalWrite(BUZZER_PIN, LOW);
 
     Serial.begin(9600);
     Serial.println("NetHome Ready");
@@ -50,6 +54,16 @@ void loop() {
             } else {
                 Serial.println("ERROR: Invalid brightness");
             }
+        }
+
+        else if (command == "BUZZER ON") {
+        digitalWrite(BUZZER_PIN, HIGH);
+        Serial.println("OK: BUZZER ON");
+        }
+
+        else if (command == "BUZZER OFF") {
+        digitalWrite(BUZZER_PIN, LOW);
+        Serial.println("OK: BUZZER OFF");
         }
 
         else {

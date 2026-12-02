@@ -147,3 +147,36 @@
 **What I learned:** pwm is on for pin 9
 
 **Next steps:** Implement remote buzzer control.
+
+
+
+## December 2, 2026 — Phase 5B: Security Alarm
+
+**Objective:** Extend NetHome to support multiple independently controlled hardware devices.
+
+**Implementation:**
+- Connected an active buzzer to Arduino digital pin 8.
+- Extended the serial protocol with BUZZER ON and BUZZER OFF commands.
+- Generalized the Flask hardware control function.
+- Implemented two additional HTTP POST endpoints.
+- Added a security alarm card to the dashboard.
+- Implemented visual feedback for alarm activation.
+
+**Networking concepts:**
+- Multiple application endpoints
+- Multiple clients communicating with one server
+- Concurrent HTTP requests
+- Shared resource management
+- Serial command synchronization
+
+**Design decisions:** Reused the existing serial controller and HTTP error handling rather than creating separate communication systems for each device.
+
+**AI assistance:** Used ChatGPT to understand buzzer wiring, extend the application protocol, and integrate the alarm into the existing dashboard.
+
+**Testing results:** all passed
+
+**Challenges encountered:** issues with wrong buzzer at first (had a passive buzzer instead of an active buzzer).  
+
+**What I learned:** how to make an active buzzer make a sound
+
+**Next steps:** Implement remote LCD text messages.
