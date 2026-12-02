@@ -112,3 +112,38 @@
 **What I learned:** frontend development and connection trouble shooting through multiple devices over the internet
 
 **Next steps:** Implement LED brightness control, buzzer control, and LCD messages.
+
+
+
+## December 2, 2026 — Phase 5A: LED Brightness Control
+
+**Objective:** Extend NetHome to support variable LED brightness through HTTP requests containing user-provided data.
+
+**Implementation:**
+- Implemented Pulse Width Modulation using Arduino digital pin 9.
+- Extended the serial protocol with a parameterized BRIGHTNESS command.
+- Implemented input validation on both the Flask server and Arduino.
+- Created a new HTTP POST endpoint for brightness control.
+- Implemented JSON request bodies.
+- Added a brightness slider to the web dashboard.
+- Synchronized the dashboard's brightness controls with acknowledged commands.
+
+**Networking concepts:**
+- HTTP request bodies
+- HTTP headers and Content-Type
+- JSON serialization and deserialization
+- Application-layer protocol design
+- Input validation
+- HTTP 400 Bad Request responses
+
+**Design decisions:** Used a percentage-based brightness scale from 0 to 100 and converted it into Arduino PWM values. Used an Apply Brightness button to avoid sending excessive HTTP requests while moving the slider.
+
+**AI assistance:** Used ChatGPT to understand PWM and extend the serial protocol
+
+**Testing results:** all passed
+
+**Challenges encountered:** slider functionality/ getting it to work with the web interface
+
+**What I learned:** pwm is on for pin 9
+
+**Next steps:** Implement remote buzzer control.

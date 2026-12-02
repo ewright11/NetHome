@@ -1,4 +1,4 @@
-from flask import Flask, jsonify, render_template
+from flask import Flask, jsonify, render_template, request
 import serial
 import serial_controller
 
@@ -46,6 +46,28 @@ def led_on():
 @app.route("/led/off", methods=["POST"])
 def led_off():
     return control_led("OFF")
+
+
+@app.route("/led/brightness", methods=["POST"])
+def led_brightness():
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+        return jsonify({
+            "success": False,
+            "error": "JSON body required"
+        }), 400
+
+    brightness = data.get("brightness")
+
+    if type(brightness) is not int or not 0 <= brightness <= 100:
+        return jsonify({
+            "success": False,
+            "error": "Brightness must be an integer from 0 to 100"
+        }), 400
+
+    return control_led(f"BRIGHTNESS {brightness}")
+
 
 
 if __name__ == "__main__":

@@ -115,3 +115,42 @@ footer {
     color: #64748b;
     padding: 25px;
 }
+
+.brightness-control {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #334155;
+}
+
+.brightness-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+#brightness-value {
+    color: #facc15;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#brightness {
+    width: 100%;
+    accent-color: #facc15;
+    cursor: pointer;
+}
+
+.slider-labels {
+    display: flex;
+    justify-content: space-between;
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.brightness-button {
+    width: 100%;
+    margin-top: 15px;
+    background: #2563eb;
+}

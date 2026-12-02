@@ -14,15 +14,47 @@ void loop() {
         command.trim();
 
         if (command == "ON") {
-            digitalWrite(LED_PIN, HIGH);
+            analogWrite(LED_PIN, 255);
             Serial.println("OK: LED ON");
         }
+
         else if (command == "OFF") {
-            digitalWrite(LED_PIN, LOW);
+            analogWrite(LED_PIN, 0);
             Serial.println("OK: LED OFF");
         }
+
+        else if (command.startsWith("BRIGHTNESS ")) {
+            String value = command.substring(11);
+            bool valid = value.length() > 0;
+
+            for (unsigned int i = 0; i < value.length(); i++) {
+                if (!isDigit(value.charAt(i))) {
+                    valid = false;
+                }
+            }
+
+            if (!valid || value.length() > 3) {
+                Serial.println("ERROR: Invalid brightness");
+                return;
+            }
+
+            int brightness = value.toInt();
+
+            if (brightness >= 0 && brightness <= 100) {
+                int pwm = (brightness * 255L + 50) / 100;
+
+                analogWrite(LED_PIN, pwm);
+
+                Serial.print("OK: BRIGHTNESS ");
+                Serial.println(brightness);
+            } else {
+                Serial.println("ERROR: Invalid brightness");
+            }
+        }
+
         else {
             Serial.println("ERROR: Unknown command");
         }
     }
 }
+

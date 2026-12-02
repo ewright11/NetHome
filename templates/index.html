@@ -43,6 +43,34 @@
                 </div>
             </div>
 
+            <div class="brightness-control">
+                <div class="brightness-label">
+                    <label for="brightness">Brightness</label>
+                    <span id="brightness-value">100%</span>
+                </div>
+
+                <input
+                    type="range"
+                    id="brightness"
+                    min="0"
+                    max="100"
+                    value="100"
+                    oninput="updateBrightnessLabel(this.value)"
+                >
+
+                <div class="slider-labels">
+                    <span>0%</span>
+                    <span>100%</span>
+                </div>
+
+                <button
+                    id="brightness-button"
+                    class="brightness-button"
+                    onclick="setBrightness()">
+                    Apply Brightness
+                </button>
+            </div>
+
             <div class="device-card">
                 <h2>Buzzer</h2>
                 <p>Coming in Phase 5</p>
