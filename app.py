@@ -1,4 +1,4 @@
-from flask import Flask, jsonify
+from flask import Flask, jsonify, render_template
 import serial
 import serial_controller
 
@@ -7,7 +7,7 @@ app = Flask(__name__)
 
 @app.route("/")
 def home():
-    return "Welcome to NetHome!"
+    return render_template("index.html")
 
 
 def control_led(command):
@@ -52,7 +52,7 @@ if __name__ == "__main__":
     serial_controller.connect()
 
     try:
-        app.run(host="127.0.0.1", port=5000, debug=False)
+        app.run(host="0.0.0.0", port=5000, debug=False)
 
     finally:
         serial_controller.disconnect()

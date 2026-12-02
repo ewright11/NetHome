@@ -76,3 +76,39 @@
 **What I learned:** the stage process of connecting a flask server to get an response from the arduino
 
 **Next steps:** Develop a graphical web interface and enable remote access over the local Wi-Fi network.
+
+
+
+## December 2, 2026 — Phase 4: Web Interface and Remote Control
+
+**Objective:** Develop a browser-based dashboard for controlling Arduino hardware over a local Wi-Fi network.
+
+**Implementation:**
+- Created HTML templates and static CSS and JavaScript files.
+- Developed a responsive smart home dashboard.
+- Used the JavaScript Fetch API to send HTTP POST requests.
+- Processed JSON responses to update the interface.
+- Implemented frontend communication error handling.
+- Configured Flask to listen on local network interfaces.
+- Identified the host computer's IPv4 address.
+
+**Networking concepts:**
+- Client-server architecture
+- HTTP POST requests
+- TCP communication
+- IPv4 addressing
+- Loopback versus local network communication
+- Wireless local area networks
+- Network interfaces and port numbers
+
+**Design decisions:** Separated frontend presentation from backend hardware control. Used asynchronous HTTP requests and updated the interface based on server responses.
+
+**AI assistance:** Used ChatGPT to understand frontend development, the Fetch API, HTTP communication, and local network configuration.
+
+**Testing results:** all test passed
+
+**Challenges encountered:** issues with the server connection and getting it setup to work on a mobile device 
+
+**What I learned:** frontend development and connection trouble shooting through multiple devices over the internet
+
+**Next steps:** Implement LED brightness control, buzzer control, and LCD messages.
