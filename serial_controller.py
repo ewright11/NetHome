@@ -1,30 +1,55 @@
 import serial
 import time
+import threading
 
-arduino = serial.Serial("COM5", 9600, timeout=3)
+arduino = None
+serial_lock = threading.Lock()
 
-time.sleep(2)
 
-print("Connected to Arduino")
-print(arduino.readline().decode().strip())
+def connect(port="COM5"):
+    global arduino
+
+    arduino = serial.Serial(port, 9600, timeout=3)
+
+    time.sleep(2)
+
+    print("Connected to Arduino")
+    print(arduino.readline().decode().strip())
 
 
 def send_command(command):
-    arduino.write((command + "\n").encode())
-    response = arduino.readline().decode().strip()
-    return response
+    with serial_lock:
+        if arduino is None or not arduino.is_open:
+            raise ConnectionError("Arduino is not connected")
+
+        arduino.write((command + "\n").encode())
+
+        response = arduino.readline().decode().strip()
+
+        if not response:
+            raise TimeoutError("Arduino did not respond")
+
+        return response
 
 
-try:
-    while True:
-        command = input("Enter command: ").strip().upper()
+def disconnect():
+    if arduino is not None and arduino.is_open:
+        arduino.close()
+        print("Disconnected from Arduino")
 
-        if command == "EXIT":
-            break
 
-        response = send_command(command)
-        print(response)
+if __name__ == "__main__":
+    connect()
 
-finally:
-    arduino.close()
-    print("Disconnected from Arduino")
+    try:
+        while True:
+            command = input("Enter command: ").strip().upper()
+
+            if command == "EXIT":
+                break
+
+            print(send_command(command))
+
+    finally:
+        disconnect()
+

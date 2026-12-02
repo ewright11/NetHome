@@ -14,9 +14,9 @@
 
 **What I learned:** learned how to use Arduino IDE's serial monitor
 
-**Evidence collected:** [Add photographs and Serial Monitor screenshots.]
-
 **Next steps:** Implement communication between Python and the Arduino using PySerial.
+
+
 
 ## November 30, 2026 — Phase 2: Python Serial Communication
 
@@ -40,6 +40,39 @@
 
 **What I learned:** learned how serial connection works through the arduino
 
-**Evidence collected:** [Add terminal screenshots.]
-
 **Next steps:** Create a Flask web server that translates HTTP requests into Arduino serial commands.
+
+
+
+## December 2, 2026 — Phase 3: Flask and Arduino Integration
+
+**Objective:** Implement a web server capable of controlling physical Arduino hardware through HTTP requests.
+
+**Implementation:**
+- Installed Flask and updated project dependencies.
+- Created a local HTTP server on TCP port 5000.
+- Tested HTTP routing and status codes.
+- Restructured the Python serial controller into reusable functions.
+- Implemented POST endpoints for LED control.
+- Implemented JSON responses and communication error handling.
+- Added a threading lock to prevent overlapping serial transactions.
+
+**Networking concepts:**
+- Client-server architecture
+- HTTP request-response communication
+- TCP transport
+- IP addresses and port numbers
+- Application-layer protocols
+- Gateway architecture
+
+**Design decisions:** Used POST requests for hardware control and maintained a persistent serial connection to the Arduino.
+
+**AI assistance:** Used ChatGPT to understand Flask routing, and serial integration.
+
+**Testing results:** all test passed 
+
+**Challenges encountered:** N/A
+
+**What I learned:** the stage process of connecting a flask server to get an response from the arduino
+
+**Next steps:** Develop a graphical web interface and enable remote access over the local Wi-Fi network.
