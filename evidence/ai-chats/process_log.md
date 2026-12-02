@@ -17,3 +17,29 @@
 **Evidence collected:** [Add photographs and Serial Monitor screenshots.]
 
 **Next steps:** Implement communication between Python and the Arduino using PySerial.
+
+## November 30, 2026 — Phase 2: Python Serial Communication
+
+**Objective:** Control the Arduino using Python instead of the Arduino IDE Serial Monitor.
+
+**Implementation:**
+- Created a Python virtual environment.
+- Installed PySerial.
+- Identified the Arduino's serial port.
+- Established communication at 9600 baud.
+- Received the Arduino startup message.
+- Developed a reusable send_command() function and an interactive command loop.
+
+**Design decisions:** Used newline-delimited text commands and a request-response communication model. Implemented a serial timeout and connection cleanup.
+
+**AI assistance:** Used ChatGPT to understand PySerial, and bidirectional serial communication.
+
+**Testing results:** the test worked as intended
+
+**Challenges encountered:** N/A
+
+**What I learned:** learned how serial connection works through the arduino
+
+**Evidence collected:** [Add terminal screenshots.]
+
+**Next steps:** Create a Flask web server that translates HTTP requests into Arduino serial commands.
