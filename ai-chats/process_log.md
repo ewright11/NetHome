@@ -1,218 +1,326 @@
-## November 30, 2026 — Phase 1: Arduino Serial Control
+# NetHome — Project Process Log
 
-**Objective:** Establish communication between a computer and an Arduino UNO to control a physical LED.
+**Student:** Eric Wright  
+**Course:** ECE:3540 — Communication Networks  
+**Project:** NetHome: A Network-Controlled Arduino Smart Home System  
+**Team Size:** 1
 
-**Planned implementation:** Connect an LED and a current-limiting resistor to digital pin 9. Test the circuit using a blinking LED program before implementing serial commands.
+---
 
-**Design decisions:** Digital pin 9 was selected because it supports PWM, which will allow brightness control in a later phase. A text-based command protocol using ON and OFF was selected for simplicity and ease of debugging.
+## Entry 1 — Project Selection and Planning
 
-**AI assistance:** Used ChatGPT to plan the initial circuit, understand Arduino serial communication, and develop a basic command-response protocol.
+**Date:** November 30, 2026
 
-**Testing results:** all test passed succesfully.
+**Objective:** Select a networking project that demonstrates concepts covered throughout the course.
 
-**Challenges encountered:** No issues so far
+**Progress:**
 
-**What I learned:** learned how to use Arduino IDE's serial monitor
+- Considered several possible networking applications.
+- Selected a network-controlled Arduino smart home system.
+- Identified the hardware and software requirements.
+- Planned a client-server architecture using Python, Flask, and Arduino.
+- Established the initial project structure and GitHub repository.
+- Prepared the project proposal.
 
-**Next steps:** Implement communication between Python and the Arduino using PySerial.
+**Decisions and Challenges:**
 
+I wanted to create a project that demonstrated networking concepts through something physical rather than relying entirely on a simulation. I decided to use an Arduino UNO because I already had the necessary hardware.
 
+**What I Learned:**
 
-## November 30, 2026 — Phase 2: Python Serial Communication
+A networked application can act as an intermediary between a remote client and physical hardware.
 
-**Objective:** Control the Arduino using Python instead of the Arduino IDE Serial Monitor.
+**AI Assistance:** Used ChatGPT to brainstorm project ideas, establish the project scope, and organize the development process.
 
-**Implementation:**
+---
+
+## Entry 2 — Arduino Hardware and LED Control
+
+**Date:** November 30, 2026
+
+**Objective:** Establish basic control of a physical device using the Arduino.
+
+**Progress:**
+
+- Connected an LED and resistor to the Arduino.
+- Used digital pin 9 to control the LED.
+- Tested the circuit using a basic Arduino sketch.
+- Implemented serial commands to turn the LED on and off.
+- Added acknowledgment messages for successful commands.
+
+**Testing:**
+
+Successfully tested the `ON` and `OFF` commands through the Arduino Serial Monitor.
+
+**What I Learned:**
+
+Serial communication allows an external program to send instructions to a microcontroller and receive confirmation that those instructions were processed.
+
+**AI Assistance:** Used ChatGPT for wiring guidance, Arduino programming, and testing procedures.
+
+---
+
+## Entry 3 — Python Serial Communication
+
+**Date:** November 30, 2026
+
+**Objective:** Establish communication between a Python program and the Arduino.
+
+**Progress:**
+
 - Created a Python virtual environment.
 - Installed PySerial.
-- Identified the Arduino's serial port.
+- Identified the Arduino's COM port.
+- Created `serial_controller.py`.
+- Implemented functions for connecting, sending commands, receiving responses, and disconnecting.
 - Established communication at 9600 baud.
-- Received the Arduino startup message.
-- Developed a reusable send_command() function and an interactive command loop.
 
-**Design decisions:** Used newline-delimited text commands and a request-response communication model. Implemented a serial timeout and connection cleanup.
+**Challenges:**
 
-**AI assistance:** Used ChatGPT to understand PySerial, and bidirectional serial communication.
+The Python application needed to use the correct COM port. The Arduino Serial Monitor also needed to be closed before Python could access the serial connection.
 
-**Testing results:** the test worked as intended
+**Testing:**
 
-**Challenges encountered:** N/A
+Successfully sent LED commands from Python and received acknowledgment messages from the Arduino.
 
-**What I learned:** learned how serial connection works through the arduino
+**What I Learned:**
 
-**Next steps:** Create a Flask web server that translates HTTP requests into Arduino serial commands.
+Two-way communication requires both a method for transmitting commands and a mechanism for receiving responses. USB serial communication is separate from the TCP/IP communication used by the web application.
 
+**AI Assistance:** Used ChatGPT to understand PySerial, establish the connection, and implement serial communication.
 
+---
 
-## December 2, 2026 — Phase 3: Flask and Arduino Integration
+## Entry 4 — Flask Server and HTTP Communication
 
-**Objective:** Implement a web server capable of controlling physical Arduino hardware through HTTP requests.
+**Date:** December 2, 2026
 
-**Implementation:**
-- Installed Flask and updated project dependencies.
-- Created a local HTTP server on TCP port 5000.
-- Tested HTTP routing and status codes.
-- Restructured the Python serial controller into reusable functions.
-- Implemented POST endpoints for LED control.
-- Implemented JSON responses and communication error handling.
-- Added a threading lock to prevent overlapping serial transactions.
+**Objective:** Allow clients to control the Arduino through HTTP requests.
 
-**Networking concepts:**
+**Progress:**
+
+- Installed Flask.
+- Created the main `app.py` application.
+- Implemented HTTP endpoints for LED control.
+- Connected Flask endpoints to the Python serial controller.
+- Added JSON responses and error handling.
+- Tested the application through localhost.
+
+**Testing:**
+
+Successfully sent HTTP POST requests to the Flask server and observed the corresponding physical LED actions.
+
+**What I Learned:**
+
+The Flask server receives application-layer HTTP requests and translates them into commands that the Arduino can understand. The server then returns an HTTP response indicating whether the command was successful.
+
+**Networking Concepts:**
+
 - Client-server architecture
-- HTTP request-response communication
-- TCP transport
-- IP addresses and port numbers
+- HTTP request and response messages
 - Application-layer protocols
-- Gateway architecture
+- TCP transport
+- Port numbers
 
-**Design decisions:** Used POST requests for hardware control and maintained a persistent serial connection to the Arduino.
+**AI Assistance:** Used ChatGPT for Flask implementation guidance, API design, and explanations of HTTP communication.
 
-**AI assistance:** Used ChatGPT to understand Flask routing, and serial integration.
+---
 
-**Testing results:** all test passed 
+## Entry 5 — Web Dashboard and Remote Access
 
-**Challenges encountered:** N/A
+**Date:** December 2, 2026
 
-**What I learned:** the stage process of connecting a flask server to get an response from the arduino
+**Objective:** Create a user interface that can control the Arduino from another device on the local network.
 
-**Next steps:** Develop a graphical web interface and enable remote access over the local Wi-Fi network.
+**Progress:**
 
+- Created an HTML dashboard.
+- Added CSS styling.
+- Implemented JavaScript functions for sending HTTP requests.
+- Configured Flask to listen on available network interfaces.
+- Identified the server computer's IPv4 address.
+- Accessed the dashboard from a smartphone connected to the same network.
 
+**Testing:**
 
-## December 2, 2026 — Phase 4: Web Interface and Remote Control
+Successfully controlled the Arduino LED remotely using a smartphone.
 
-**Objective:** Develop a browser-based dashboard for controlling Arduino hardware over a local Wi-Fi network.
+**What I Learned:**
 
-**Implementation:**
-- Created HTML templates and static CSS and JavaScript files.
-- Developed a responsive smart home dashboard.
-- Used the JavaScript Fetch API to send HTTP POST requests.
-- Processed JSON responses to update the interface.
-- Implemented frontend communication error handling.
-- Configured Flask to listen on local network interfaces.
-- Identified the host computer's IPv4 address.
+A server bound only to localhost cannot normally be accessed from another device. Binding Flask to available network interfaces allows remote clients to communicate with the server using its local IP address and port number.
 
-**Networking concepts:**
+**Networking Concepts:**
+
+- IP addressing
+- Local area networks
+- Client-server communication
+- TCP sockets
+- HTTP
+
+**AI Assistance:** Used ChatGPT to develop the dashboard and configure remote network access.
+
+---
+
+## Entry 6 — LED Brightness Control
+
+**Date:** December 2, 2026
+
+**Objective:** Expand the application to support more complex device commands.
+
+**Progress:**
+
+- Implemented pulse-width modulation on Arduino pin 9.
+- Added brightness values ranging from 0 to 100 percent.
+- Created an HTTP endpoint that accepts a JSON brightness value.
+- Added input validation.
+- Implemented a brightness slider on the dashboard.
+
+**Challenges:**
+
+The brightness interface initially had display and styling issues. I reviewed the HTML and CSS and refreshed the browser to ensure the updated files were loaded.
+
+**Testing:**
+
+Successfully adjusted the physical LED brightness through the web dashboard.
+
+**What I Learned:**
+
+HTTP requests can contain structured application data rather than simply triggering an action. JSON provides a convenient format for transmitting values between the client and server.
+
+**AI Assistance:** Used ChatGPT for PWM calculations, JSON request handling, and frontend troubleshooting.
+
+---
+
+## Entry 7 — Security Alarm Integration
+
+**Date:** December 3, 2026
+
+**Objective:** Add a second independently controlled device to the smart home system.
+
+**Progress:**
+
+- Connected a buzzer to Arduino pin 8.
+- Implemented serial commands for activating and deactivating the buzzer.
+- Created corresponding HTTP endpoints.
+- Added security alarm controls to the dashboard.
+- Implemented visual feedback indicating whether the alarm was active.
+
+**Testing:**
+
+Successfully activated and deactivated the buzzer through the web interface.
+
+**What I Learned:**
+
+A single server can expose multiple application endpoints that control different resources. The same networking architecture can be extended to support additional devices without fundamentally changing the communication process.
+
+**AI Assistance:** Used ChatGPT for hardware integration, endpoint implementation, and dashboard styling.
+
+---
+
+## Entry 8 — LCD Integration and Troubleshooting
+
+**Date:** December 3, 2026
+
+**Objective:** Allow users to transmit custom text messages from the web dashboard to a physical LCD.
+
+**Progress:**
+
+- Connected a 16×2 LCD to the Arduino.
+- Connected a potentiometer to adjust display contrast.
+- Used the LiquidCrystal library.
+- Implemented commands for displaying and clearing messages.
+- Added support for messages containing up to 32 characters.
+- Integrated the LCD controls with Flask and the dashboard.
+
+**Challenges:**
+
+The LCD initially displayed solid blocks instead of readable text. To isolate the problem, I tested the LCD independently using a simplified Arduino sketch. The test successfully displayed text after adding a short initialization delay, clearing the display, and explicitly positioning the cursor.
+
+After integrating the LCD into the main NetHome sketch, the serial commands did not work correctly. Reviewing the code revealed that `Serial.begin(9600)` was missing from the setup function.
+
+**Solution:**
+
+- Verified LCD functionality using an independent test sketch.
+- Restored the working LCD initialization sequence.
+- Added the missing serial initialization.
+- Retested the LED, buzzer, brightness, and LCD commands.
+
+**What I Learned:**
+
+Testing individual components separately makes debugging easier. I also learned that correct hardware initialization is necessary before higher-level application commands can be processed.
+
+**AI Assistance:** Used ChatGPT to troubleshoot the LCD, review the Arduino code, and identify the missing serial initialization.
+
+---
+
+## Entry 9 — Wireshark Network Analysis
+
+**Date:** December 3, 2026
+
+**Objective:** Collect real network evidence demonstrating communication between the NetHome client and server.
+
+**Progress:**
+
+- Opened Wireshark on the server computer.
+- Captured network traffic while controlling NetHome remotely.
+- Filtered TCP traffic associated with port 5000.
+- Generated HTTP traffic by interacting with the dashboard.
+- Collected network evidence for the final report and presentation.
+
+**Networking Concepts:**
+
+- HTTP application-layer communication
+- TCP transport-layer communication
+- Source and destination IP addresses
+- Source and destination port numbers
+- HTTP requests and responses
 - Client-server architecture
-- HTTP POST requests
-- TCP communication
-- IPv4 addressing
-- Loopback versus local network communication
-- Wireless local area networks
-- Network interfaces and port numbers
 
-**Design decisions:** Separated frontend presentation from backend hardware control. Used asynchronous HTTP requests and updated the interface based on server responses.
+**What I Learned:**
 
-**AI assistance:** Used ChatGPT to understand frontend development, the Fetch API, HTTP communication, and local network configuration.
+Wireshark makes it possible to observe the actual network communication generated by a web application. User interactions with the dashboard result in HTTP messages transported using TCP.
 
-**Testing results:** all test passed
+**AI Assistance:** Used ChatGPT to understand Wireshark filters and identify relevant network traffic.
 
-**Challenges encountered:** issues with the server connection and getting it setup to work on a mobile device 
+---
 
-**What I learned:** frontend development and connection trouble shooting through multiple devices over the internet
+## Entry 10 — Final Testing and Documentation
 
-**Next steps:** Implement LED brightness control, buzzer control, and LCD messages.
+**Date:** December 3, 2026
 
+**Objective:** Verify the completed application and prepare the project for submission.
 
+**Progress:**
 
-## December 2, 2026 — Phase 5A: LED Brightness Control
+- Completed final hardware and software testing.
+- Verified remote access to the dashboard.
+- Tested LED control, brightness adjustment, buzzer control, and LCD messaging.
+- Updated the README with installation instructions and project information.
+- Updated Python dependencies.
+- Organized project files and network evidence.
+- Updated the GitHub repository.
 
-**Objective:** Extend NetHome to support variable LED brightness through HTTP requests containing user-provided data.
+**Project Limitations:**
 
-**Implementation:**
-- Implemented Pulse Width Modulation using Arduino digital pin 9.
-- Extended the serial protocol with a parameterized BRIGHTNESS command.
-- Implemented input validation on both the Flask server and Arduino.
-- Created a new HTTP POST endpoint for brightness control.
-- Implemented JSON request bodies.
-- Added a brightness slider to the web dashboard.
-- Synchronized the dashboard's brightness controls with acknowledged commands.
+- NetHome requires the Arduino to remain connected to the server computer.
+- The application does not implement authentication or HTTPS.
+- The application is intended for a trusted local network.
+- Device state is not continuously synchronized between multiple clients.
 
-**Networking concepts:**
-- HTTP request bodies
-- HTTP headers and Content-Type
-- JSON serialization and deserialization
-- Application-layer protocol design
-- Input validation
-- HTTP 400 Bad Request responses
+**What I Learned:**
 
-**Design decisions:** Used a percentage-based brightness scale from 0 to 100 and converted it into Arduino PWM values. Used an Apply Brightness button to avoid sending excessive HTTP requests while moving the slider.
+This project demonstrated how networking protocols, web applications, and physical hardware can work together to create a functioning network-controlled system.
 
-**AI assistance:** Used ChatGPT to understand PWM and extend the serial protocol
+**AI Assistance:** Used ChatGPT to review the final testing procedures.
 
-**Testing results:** all passed
+---
 
-**Challenges encountered:** slider functionality/ getting it to work with the web interface
+## Overall Project Reflection
 
-**What I learned:** pwm is on for pin 9
+NetHome allowed me to apply communication networking concepts to a practical application. Rather than studying HTTP and TCP only through theoretical examples, I created a system in which network messages directly controlled physical devices.
 
-**Next steps:** Implement remote buzzer control.
+The project also improved my understanding of client-server architecture, IP addressing, port numbers, application-layer protocols, serial communication, and network packet analysis.
 
+One of the most valuable aspects of the project was troubleshooting the different layers of the system. Problems could originate from hardware wiring, Arduino code, Python communication, the Flask server, or the web interface. Testing each component independently helped identify and resolve these problems.
 
-
-## December 3, 2026 — Phase 5B: Security Alarm
-
-**Objective:** Extend NetHome to support multiple independently controlled hardware devices.
-
-**Implementation:**
-- Connected an active buzzer to Arduino digital pin 8.
-- Extended the serial protocol with BUZZER ON and BUZZER OFF commands.
-- Generalized the Flask hardware control function.
-- Implemented two additional HTTP POST endpoints.
-- Added a security alarm card to the dashboard.
-- Implemented visual feedback for alarm activation.
-
-**Networking concepts:**
-- Multiple application endpoints
-- Multiple clients communicating with one server
-- Concurrent HTTP requests
-- Shared resource management
-- Serial command synchronization
-
-**Design decisions:** Reused the existing serial controller and HTTP error handling rather than creating separate communication systems for each device.
-
-**AI assistance:** Used ChatGPT to understand buzzer wiring, extend the application protocol, and integrate the alarm into the existing dashboard.
-
-**Testing results:** all passed
-
-**Challenges encountered:** issues with wrong buzzer at first (had a passive buzzer instead of an active buzzer).  
-
-**What I learned:** how to make an active buzzer make a sound
-
-**Next steps:** Implement remote LCD text messages.
-
-
-
-## December 3, 2026 — Phase 5C: LCD Message Center
-
-**Objective:** Implement network-controlled text transmission to an Arduino LCD display.
-
-**Implementation:**
-- Connected a 16×2 LCD using four-bit communication mode.
-- Implemented LCD contrast adjustment using a potentiometer.
-- Extended the serial protocol to support custom text messages.
-- Implemented message length and character validation.
-- Added HTTP endpoints for sending and clearing messages.
-- Developed a virtual LCD display within the web dashboard.
-- Tested independent operation of the LED, buzzer, and LCD.
-
-**Networking concepts:**
-- Application-layer protocol design
-- HTTP request bodies
-- JSON serialization
-- ASCII character encoding
-- Message framing
-- Input validation
-- Multiple clients and endpoints
-
-**Design decisions:** Limited messages to 32 printable ASCII characters to accommodate the physical LCD and prevent interference with newline-based serial command framing.
-
-**AI assistance:** Used ChatGPT to understand LCD wiring, four-bit communication, serial protocol expansion, HTTP text transmission, and frontend integration.
-
-**Testing results:** all passed
-
-**Challenges encountered:** lots of issues with the LCD display and making sure there was correct wiring. 
-
-**What I learned:** how to adjust the lcd brightness with a potentiometer and lcd control
-
-**Next steps:** Perform Wireshark packet captures and network performance experiments.
+The final application demonstrates how a smartphone or computer can communicate with a server over a local network and remotely control an Arduino-based smart home prototype.
