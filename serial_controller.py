@@ -43,9 +43,9 @@ if __name__ == "__main__":
 
     try:
         while True:
-            command = input("Enter command: ").strip().upper()
+            command = input("Enter command: ").strip()
 
-            if command == "EXIT":
+            if command.upper() == "EXIT":
                 break
 
             print(send_command(command))

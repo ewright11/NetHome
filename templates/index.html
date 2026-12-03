@@ -97,10 +97,44 @@
 
 
             <div class="device-card">
-                <h2>LCD Display</h2>
-                <p>Coming in Phase 5</p>
-            </div>
+                <h2>LCD Message Center</h2>
+                <p>Arduino - LCD1602</p>
 
+                <div class="lcd-frame">
+                    <div class="lcd-screen">
+                        <div id="lcd-line1">Unknown</div>
+                        <div id="lcd-line2"></div>
+                    </div>
+                </div>
+
+                <p id="lcd-status">Status: Unknown</p>
+
+                <div class="lcd-controls">
+                    <label for="lcd-message">Display Message</label>
+
+                    <input
+                        type="text"
+                        id="lcd-message"
+                        maxlength="32"
+                        placeholder="Enter a message..."
+                        oninput="updateCharacterCount()"
+                    >
+
+                    <div id="character-count">0/32 characters</div>
+
+                    <div class="lcd-button-group">
+                        <button class="on-button"
+                                onclick="sendLCDMessage()">
+                            Send Message
+                        </button>
+
+                        <button class="off-button"
+                                onclick="clearLCD()">
+                            Clear Display
+                        </button>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <div class="response-panel">

@@ -197,3 +197,102 @@ async function controlBuzzer(action) {
         buttons.forEach(button => button.disabled = false);
     }
 }
+
+
+function updateCharacterCount() {
+    const message = document.getElementById("lcd-message").value;
+
+    document.getElementById("character-count").textContent =
+        `${message.length}/32 characters`;
+}
+
+
+function updateLCDDisplay(message) {
+    document.getElementById("lcd-line1").textContent =
+        message.substring(0, 16);
+
+    document.getElementById("lcd-line2").textContent =
+        message.substring(16, 32);
+}
+
+
+async function lcdRequest(endpoint, message = null) {
+    const responseText = document.getElementById("response");
+    const status = document.getElementById("lcd-status");
+
+    const buttons = document.querySelectorAll(
+        ".lcd-button-group button"
+    );
+
+    buttons.forEach(button => button.disabled = true);
+    responseText.textContent = "Sending LCD command...";
+
+    const options = {
+        method: "POST"
+    };
+
+    if (message !== null) {
+        options.headers = {
+            "Content-Type": "application/json"
+        };
+
+        options.body = JSON.stringify({
+            message: message
+        });
+    }
+
+    try {
+        const response = await fetch(endpoint, options);
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+            updateLCDDisplay(message || "");
+
+            status.textContent = message === null
+                ? "Status: Cleared"
+                : "Status: Message displayed";
+
+            responseText.textContent =
+                `${response.status} OK - ${data.response}`;
+
+        } else {
+            if (response.status !== 400) {
+                status.textContent = "Status: Unknown";
+            }
+
+            responseText.textContent =
+                `Error ${response.status}: ${
+                    data.error || data.response
+                }`;
+        }
+
+    } catch (error) {
+        status.textContent = "Status: Unknown";
+
+        responseText.textContent =
+            "Communication error: " + error.message;
+
+    } finally {
+        buttons.forEach(button => button.disabled = false);
+    }
+}
+
+
+function sendLCDMessage() {
+    const message = document.getElementById("lcd-message")
+        .value.trim();
+
+    if (!message) {
+        document.getElementById("response").textContent =
+            "Please enter a message.";
+
+        return;
+    }
+
+    lcdRequest("/lcd/message", message);
+}
+
+
+function clearLCD() {
+    lcdRequest("/lcd/clear");
+}

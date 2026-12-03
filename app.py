@@ -77,6 +77,47 @@ def buzzer_on():
 def buzzer_off():
     return control_device("BUZZER OFF")
 
+
+@app.route("/lcd/message", methods=["POST"])
+def lcd_message():
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+        return jsonify({
+            "success": False,
+            "error": "JSON body required"
+        }), 400
+
+    message = data.get("message")
+
+    if not isinstance(message, str):
+        return jsonify({
+            "success": False,
+            "error": "Message must be text"
+        }), 400
+
+    message = message.strip()
+
+    if not 1 <= len(message) <= 32:
+        return jsonify({
+            "success": False,
+            "error": "Message must contain 1 to 32 characters"
+        }), 400
+
+    if not all(32 <= ord(c) <= 126 for c in message):
+        return jsonify({
+            "success": False,
+            "error": "Only printable ASCII characters are supported"
+        }), 400
+
+    return control_device(f"LCD {message}")
+
+
+@app.route("/lcd/clear", methods=["POST"])
+def lcd_clear():
+    return control_device("LCD_CLEAR")
+
+
 if __name__ == "__main__":
     serial_controller.connect()
 

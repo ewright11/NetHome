@@ -180,3 +180,39 @@
 **What I learned:** how to make an active buzzer make a sound
 
 **Next steps:** Implement remote LCD text messages.
+
+
+
+## December 3, 2026 — Phase 5C: LCD Message Center
+
+**Objective:** Implement network-controlled text transmission to an Arduino LCD display.
+
+**Implementation:**
+- Connected a 16×2 LCD using four-bit communication mode.
+- Implemented LCD contrast adjustment using a potentiometer.
+- Extended the serial protocol to support custom text messages.
+- Implemented message length and character validation.
+- Added HTTP endpoints for sending and clearing messages.
+- Developed a virtual LCD display within the web dashboard.
+- Tested independent operation of the LED, buzzer, and LCD.
+
+**Networking concepts:**
+- Application-layer protocol design
+- HTTP request bodies
+- JSON serialization
+- ASCII character encoding
+- Message framing
+- Input validation
+- Multiple clients and endpoints
+
+**Design decisions:** Limited messages to 32 printable ASCII characters to accommodate the physical LCD and prevent interference with newline-based serial command framing.
+
+**AI assistance:** Used ChatGPT to understand LCD wiring, four-bit communication, serial protocol expansion, HTTP text transmission, and frontend integration.
+
+**Testing results:** all passed
+
+**Challenges encountered:** lots of issues with the LCD display and making sure there was correct wiring. 
+
+**What I learned:** how to adjust the lcd brightness with a potentiometer and lcd control
+
+**Next steps:** Perform Wireshark packet captures and network performance experiments.
