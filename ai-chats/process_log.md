@@ -150,7 +150,7 @@
 
 
 
-## December 2, 2026 — Phase 5B: Security Alarm
+## December 3, 2026 — Phase 5B: Security Alarm
 
 **Objective:** Extend NetHome to support multiple independently controlled hardware devices.
 
